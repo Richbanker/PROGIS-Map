@@ -12,7 +12,10 @@ describe('getFeature (WFS 2.0)', () => {
     get.mockResolvedValue({ data });
     const result = await getFeature({ url: 'https://example.test/wfs', typeName: 'demo:roads & paths' });
     expect(result).toBe(data);
-    const url = new URL(get.mock.calls[0][0]);
+    const requestUrl = get.mock.calls[0]?.[0];
+    expect(typeof requestUrl).toBe('string');
+    if (typeof requestUrl !== 'string') throw new Error('Expected WFS request URL');
+    const url = new URL(requestUrl);
     expect(url.searchParams.get('service')).toBe('WFS');
     expect(url.searchParams.get('request')).toBe('GetFeature');
     expect(url.searchParams.get('version')).toBe('2.0.0');
@@ -28,7 +31,10 @@ describe('getFeature (WFS 2.0)', () => {
       crs: 'EPSG:4326',
       extraParams: { startIndex: 0, CQL_FILTER: "name = 'A & B'" },
     });
-    const url = new URL(get.mock.calls[0][0]);
+    const requestUrl = get.mock.calls[0]?.[0];
+    expect(typeof requestUrl).toBe('string');
+    if (typeof requestUrl !== 'string') throw new Error('Expected WFS request URL');
+    const url = new URL(requestUrl);
     expect(url.searchParams.get('srsName')).toBe('EPSG:4326');
     expect(url.searchParams.get('startIndex')).toBe('0');
     expect(url.searchParams.get('CQL_FILTER')).toBe("name = 'A & B'");
