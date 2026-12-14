@@ -173,7 +173,7 @@ export function MapView() {
   }, [bounds]);
 
   return (
-    <div className="h-full relative">
+    <div className="gis-layout">
       {loading && <Spinner />}
       <LayerControl layers={layers} onChange={setLayers} />
       <MapContainer

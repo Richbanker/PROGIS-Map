@@ -61,9 +61,9 @@ export function LayerControl({ layers, onChange }: Props) {
   };
 
   return (
-    <div className="absolute top-4 left-4 z-[1000] w-80 rounded-xl bg-white/95 backdrop-blur-md shadow-2xl border border-gray-200/50 overflow-hidden transition-all duration-300">
+    <div className="gis-layers">
       <div
-        className="px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between cursor-pointer select-none"
+        className="gis-layers-heading px-4 py-3 text-white flex items-center justify-between cursor-pointer select-none"
         onClick={() => setCollapsed(!collapsed)}
       >
         <div className="flex items-center gap-2">
