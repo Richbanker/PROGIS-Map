@@ -175,7 +175,6 @@ export function MapView() {
   return (
     <div className="gis-layout">
       {loading && <Spinner />}
-      <LayerControl layers={layers} onChange={setLayers} />
       <MapContainer
         ref={(m) => (mapRef.current = m as unknown as L.Map)}
         className="h-full"
@@ -251,6 +250,7 @@ export function MapView() {
           </Popup>
         )}
       </MapContainer>
+      <LayerControl layers={layers} onChange={setLayers} />
     </div>
   );
 }

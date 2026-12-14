@@ -133,16 +133,19 @@ body,
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+  grid-template-areas: "layers map";
   align-items: start;
   gap: 1px;
   background: #8699af;
 }
 .gis-layout > .leaflet-container {
+  grid-area: map;
   min-height: 0;
   min-width: 0;
   background: #d7e1eb;
 }
 .gis-layers {
+  grid-area: layers;
   min-width: 0;
   align-self: stretch;
   min-height: 0;
@@ -155,7 +158,11 @@ body,
   outline: 2px solid #08788c; outline-offset: -2px;
 }
 @media (max-width: 47.99rem) {
-  .gis-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .gis-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "map" "layers";
+  }
   .gis-layers { max-height: min(36dvh, 240px); }
   .gis-layers ul { padding: 6px; }
 }
