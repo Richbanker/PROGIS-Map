@@ -89,3 +89,81 @@ body,
     opacity: 1;
   }
 }
+
+/* A compact, opaque GIS console; controls never sit above the map tiles. */
+.gis-workstation {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  color: #172338;
+  background: #e3eaf3;
+}
+.gis-masthead {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 60px;
+  padding: 8px clamp(10px, 2vw, 22px);
+  color: #f1f6fc;
+  background: #142537;
+  box-shadow: inset 0 -2px #4ba9ba;
+}
+.gis-mark {
+  display: grid;
+  flex: none;
+  width: 36px;
+  aspect-ratio: 1;
+  place-items: center;
+  color: #84dfe8;
+  border: 1px solid #6f9cb5;
+  border-radius: 6px;
+}
+.gis-identity { min-width: 0; }
+.gis-identity h1 { margin: 0; font-size: 1.15rem; font-weight: 750; line-height: 1.08; }
+.gis-identity p { margin: 3px 0 0; color: #b5c8da; font-size: .79rem; }
+.gis-label {
+  margin-left: auto;
+  flex: none;
+  color: #84dfe8;
+  font: 700 .73rem/1.1 ui-monospace, monospace;
+  letter-spacing: .12em;
+}
+.gis-layout {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+  grid-template-areas: "layers map";
+  align-items: start;
+  gap: 1px;
+  background: #8699af;
+}
+.gis-layout > .leaflet-container {
+  grid-area: map;
+  min-height: 0;
+  min-width: 0;
+  background: #d7e1eb;
+}
+.gis-layers {
+  grid-area: layers;
+  min-width: 0;
+  align-self: stretch;
+  min-height: 0;
+  overflow-y: auto;
+  background: #f5f8fc;
+}
+.gis-layers-heading { background: #244966; }
+.gis-layers ul { max-height: none; }
+.gis-workstation :is(button,input,a):focus-visible {
+  outline: 2px solid #08788c; outline-offset: -2px;
+}
+@media (max-width: 47.99rem) {
+  .gis-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "map" "layers";
+  }
+  .gis-layers { max-height: min(36dvh, 240px); }
+  .gis-layers ul { padding: 6px; }
+}
+@media (max-width: 23rem) { .gis-label { display: none; } }
