@@ -3,7 +3,7 @@ import { MapView } from '@/components/MapView/MapView';
 
 export function App() {
   return (
-    <div className="gis-workstation">
+    <main className="gis-workstation">
       <header className="gis-masthead">
         <div className="gis-mark" aria-hidden="true">
           <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
@@ -43,6 +43,6 @@ export function App() {
           }
         }}
       />
-    </div>
+    </main>
   );
 }
